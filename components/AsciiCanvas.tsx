@@ -95,12 +95,17 @@ export const AsciiCanvas: React.FC<AsciiCanvasProps> = ({ options, onCapture }) 
           return;
       }
 
+      // Determine precise character width from font
+      ctx.font = `${options.fontSize}px 'JetBrains Mono', monospace`;
+      ctx.textBaseline = 'top';
+      const actualCharWidth = ctx.measureText('M').width || (options.fontSize * 0.6);
+
       // Determine processing resolution
-      const charWidth = options.fontSize * 0.6;
+      const charWidth = actualCharWidth;
       const charHeight = options.fontSize;
       
-      const cols = Math.floor(canvas.width / charWidth);
-      const rows = Math.floor(canvas.height / charHeight);
+      const cols = Math.ceil(canvas.width / charWidth);
+      const rows = Math.ceil(canvas.height / charHeight);
 
       if (cols <= 0 || rows <= 0) {
         animationRef.current = requestAnimationFrame(renderLoop);
